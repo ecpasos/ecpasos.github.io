@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T08:25:00Z",
+  "title": "Design System: Eugenio Pasos — Engineering Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "slate-teal": {
+        "role": "primary",
+        "displayName": "Slate Teal",
+        "canonical": "#1d5b63",
+        "tonalRamp": ["#0b262a", "#11373d", "#144349", "#1d5b63", "#367780", "#649ba3", "#a4c6ca", "#e3eceb"]
+      },
+      "slate-teal-deep": {
+        "role": "primary",
+        "displayName": "Slate Teal Deep",
+        "canonical": "#144349",
+        "tonalRamp": ["#081e21", "#0e2f34", "#144349", "#1d5b63", "#367780", "#649ba3", "#a4c6ca", "#e3eceb"]
+      },
+      "slate-teal-tint": {
+        "role": "primary",
+        "displayName": "Slate Teal Tint",
+        "canonical": "#e3eceb",
+        "tonalRamp": ["#1d5b63", "#367780", "#649ba3", "#90b9be", "#b6d2d5", "#cfe2e4", "#e3eceb", "#f3f8f8"]
+      },
+      "monograph-stone": {
+        "role": "neutral",
+        "displayName": "Monograph Stone",
+        "canonical": "#f6f5f1",
+        "tonalRamp": ["#2d2c28", "#54524b", "#7c7970", "#a6a298", "#cbc8bf", "#e2dfd7", "#f6f5f1", "#fbfaf7"]
+      },
+      "archive-plate": {
+        "role": "neutral",
+        "displayName": "Archive Plate",
+        "canonical": "#ece9e0",
+        "tonalRamp": ["#2b2924", "#504d45", "#767268", "#9f9b8f", "#c3bfb4", "#d9d6cc", "#ece9e0", "#f7f5f0"]
+      },
+      "vellum-plate": {
+        "role": "neutral",
+        "displayName": "Vellum Plate",
+        "canonical": "#fbfaf7",
+        "tonalRamp": ["#2e2d29", "#57554e", "#807e76", "#aaa79e", "#ceccc4", "#e5e3dc", "#f3f2ed", "#fbfaf7"]
+      },
+      "charcoal-ink": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#191c1f",
+        "tonalRamp": ["#0f1113", "#191c1f", "#2d3237", "#454b52", "#687079", "#949ca4", "#c7ccd1", "#edf0f2"]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#454b52",
+        "tonalRamp": ["#191c1f", "#2c3136", "#454b52", "#5d656e", "#818992", "#a8aeb5", "#d2d6da", "#f1f3f4"]
+      },
+      "graphite-faint": {
+        "role": "neutral",
+        "displayName": "Graphite Faint",
+        "canonical": "#555c64",
+        "tonalRamp": ["#191c1f", "#2d3238", "#41474e", "#555c64", "#777e86", "#9ea4ab", "#cdd1d5", "#eff1f3"]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#d5d1c7",
+        "tonalRamp": ["#2a2824", "#4f4c45", "#757168", "#9d998f", "#bbb7ad", "#d5d1c7", "#eae7e0", "#f7f6f2"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display Serif", "purpose": "Primary hero thesis headline." },
+      "headline": { "displayName": "Section & Article Headline", "purpose": "Section headers and Read-mode H1 titles." },
+      "title": { "displayName": "Entry Title", "purpose": "Project titles and technical subsections." },
+      "body": { "displayName": "Prose Sans", "purpose": "Body copy, bullet points, and tables (68ch max measure)." },
+      "label": { "displayName": "Technical Mono", "purpose": "Bus rates, ROS 2 topics, pinouts, and tabular dates." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Crisp color, border, and layer-filter opacity transitions." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" },
+      { "name": "mobile", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary high-emphasis monograph action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#projects\">Read Project Notes</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background-color: var(--accent, #1d5b63); color: var(--bg-plate, #fbfaf7); font-family: \"Public Sans\", sans-serif; font-weight: 600; font-size: 0.9375rem; padding: 0.65rem 1.35rem; text-decoration: none; border: 1px solid var(--accent, #1d5b63); transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-primary:hover { background-color: var(--accent-hover, #144349); border-color: var(--accent-hover, #144349); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1d5b63); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary outlined action for CV or ancillary links.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"resume.html\">Curriculum Vitae</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background-color: transparent; color: var(--ink, #191c1f); font-family: \"Public Sans\", sans-serif; font-weight: 600; font-size: 0.9375rem; padding: 0.65rem 1.25rem; text-decoration: none; border: 1px solid var(--ink, #191c1f); transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-secondary:hover { background-color: var(--bg-recessed, #ece9e0); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #1d5b63); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Single-row editorial masthead with 44px tap links and active underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#projects\" aria-current=\"page\">Projects</a><a href=\"#experience\">Experience</a><a href=\"resume.html\">Resume</a><a href=\"contact.html\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: center; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: \"Public Sans\", sans-serif; font-size: 0.9375rem; font-weight: 600; color: var(--ink-muted, #454b52); text-decoration: none; padding: 0 0.15rem; border-bottom: 2px solid transparent; transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { color: var(--accent, #1d5b63); border-bottom-color: var(--accent, #1d5b63); }"
+    },
+    {
+      "name": "Signal-Layer Toggle",
+      "kind": "chip",
+      "refersTo": "layer-button",
+      "description": "Interactive layer filter button highlighting hardware, firmware, or ROS 2 specs.",
+      "html": "<div class=\"ds-inspector\"><button class=\"ds-layer-btn\" aria-pressed=\"true\">All Layers</button><button class=\"ds-layer-btn\" aria-pressed=\"false\">Firmware &amp; MCU</button></div>",
+      "css": ".ds-inspector { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-layer-btn { appearance: none; min-height: 44px; font-family: \"Public Sans\", sans-serif; font-size: 0.875rem; font-weight: 600; padding: 0.55rem 0.95rem; border: 1px solid var(--rule, #d5d1c7); background-color: var(--bg-plate, #fbfaf7); color: var(--ink-muted, #454b52); cursor: pointer; transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-layer-btn:hover { border-color: var(--ink, #191c1f); color: var(--ink, #191c1f); } .ds-layer-btn[aria-pressed=\"true\"] { background-color: var(--accent, #1d5b63); border-color: var(--accent, #1d5b63); color: var(--bg-plate, #fbfaf7); }"
+    },
+    {
+      "name": "Monograph Diagram Plate",
+      "kind": "card",
+      "refersTo": "copy-button",
+      "description": "Flat 1px-ruled plate frame holding schematics or technical photography.",
+      "html": "<div class=\"ds-plate\"><div style=\"padding: 1rem; border: 1px solid #d5d1c7; background: #f6f5f1; font-family: 'JetBrains Mono', monospace; font-size: 12px;\">V4L2 -&gt; ros2_control -&gt; 1 Mbps 0x83</div><p class=\"ds-plate-cap\">Differential finger mapping path.</p></div>",
+      "css": ".ds-plate { background-color: var(--bg-plate, #fbfaf7); border: 1px solid var(--rule, #d5d1c7); padding: 1rem; } .ds-plate-cap { margin: 0.65rem 0 0; font-family: \"Public Sans\", sans-serif; font-size: 0.825rem; color: var(--ink-faint, #555c64); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Technical Monograph",
+    "overview": "An editorial engineering notebook and system dossier built for robotics and embedded systems reviewers. Rather than floating dark-mode glass cards or decorative badge walls, the system pairs warm archival paper surfaces with hairline architectural rules, single-stroke signal schematics, and self-hosted editorial typography. The visual system operates in two modes across the static site: Experience mode on the showcase landing page and Read mode on individual project technical notes and the print-ready CV.",
+    "keyCharacteristics": [
+      "Warm stone archival canvas grounded by crisp 1px borders rather than drop shadows",
+      "Editorial serif display authority paired with technical sans-serif prose and tabular monospace measurements",
+      "Strictly single-accent slate-teal reserved for interactive actions, active bus highlights, and schematic signal paths",
+      "Zero eyebrows above headings, zero decorative icon grids, zero pill-badge clutter"
+    ],
+    "rules": [
+      { "name": "The Single-Accent Discipline Rule", "body": "Only Slate Teal (slate-teal) and its deep/tint derivatives carry chromatic hue; never introduce secondary neon glows, gradients, or multi-color status badges.", "section": "colors" },
+      { "name": "The Heading Stands Alone Rule", "body": "Never place an uppercase kicker, category eyebrow, or numbered badge above a heading; metadata sits below the title after the reader has anchored on the subject.", "section": "typography" },
+      { "name": "The Zero-Shadow Plate Rule", "body": "Never add box-shadow, backdrop-filter, or hover elevation lifts; indicate interactive state through background tint, border emphasis (slate-teal), or subtle opacity focus.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do self-host Source Serif 4, Public Sans, and JetBrains Mono in assets/fonts/ and declare ::selection, caret-color, scrollbar-color, and :focus-visible in system tokens.",
+      "Do enforce at least 44px touch-target height on all interactive buttons, nav links, and project action links.",
+      "Do keep @media print active on the CV page (resume.html) so recruiters can export a clean white-paper copy via window.print()."
+    ],
+    "donts": [
+      "Don't add eyebrow kickers above headings, numbered card badges, equal 3-up/4-up feature grids, gradient text, glassmorphic blur, or Unicode glyph icons.",
+      "Don't place one-sided accent stripes on boxes; use full 1px borders or subtle background washes (slate-teal-tint).",
+      "Don't replace real hardware telemetry or repository-grounded schematics with placeholder video players or unverified metrics."
+    ]
+  }
+}

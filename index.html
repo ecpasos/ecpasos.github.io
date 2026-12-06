@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eugenio Pasos — Robotics &amp; Embedded Systems Engineering</title>
+  <meta name="description" content="Engineering portfolio of Eugenio Pasos: avionics PCB design, microcontroller firmware, and ROS 2 robotics systems.">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-wordmark" href="index.html">Eugenio Pasos</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="resume.html">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="hero-heading" class="hero-title">Documented systems from PCB layout to ROS 2.</h1>
+          <p class="hero-lead">
+            MSEE student at San José State University and Systems Engineer Intern at Renesas Electronics, working across bare-metal microcontroller firmware, avionics hardware validation, and Linux/ROS 2 control pipelines.
+          </p>
+          <ul class="hero-facts">
+            <li>
+              <strong>Current Role</strong>
+              <span>Systems Engineer Intern - ROS &middot; Renesas Electronics</span>
+            </li>
+            <li>
+              <strong>Prior Avionics</strong>
+              <span>Associate Avionics Engineer &middot; Astranis Space Technologies</span>
+            </li>
+            <li>
+              <strong>Education</strong>
+              <span>MSEE, San José State University (Dec 2026) &middot; BSEE, Cal Poly SLO</span>
+            </li>
+          </ul>
+          <div class="action-row">
+            <a class="btn-primary" href="#projects">Read Project Notes</a>
+            <a class="btn-secondary" href="resume.html">Curriculum Vitae</a>
+          </div>
+        </div>
+
+        <figure class="figure-plate">
+          <img
+            src="assets/images/demo_dexhand.jpg"
+            alt="Foxglove Studio workspace showing live MediaPipe camera hand tracking alongside the 3D URDF model of the 8-DoF Amazing Hand."
+            width="1280"
+            height="720"
+            decoding="async"
+            fetchpriority="high"
+          >
+          <figcaption>
+            <span class="mono">Figure 1.</span> Real-time MediaPipe hand-landmark tracking driving the 8-DoF Pollen Robotics Amazing Hand via <code>ros2_control</code> and Foxglove Studio on the Renesas RZ/V2H MPU.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="projects-heading">Selected Systems</h2>
+          <p>Four verified hardware and software builds documented directly from public source repositories at <a href="https://github.com/ecpasos" target="_blank" rel="noopener noreferrer">github.com/ecpasos</a>.</p>
+        </div>
+
+        <div class="inspector-bar" role="region" aria-label="Signal-layer filter">
+          <div class="inspector-buttons" role="group" aria-label="Highlight signal layer across systems">
+            <button type="button" class="layer-btn" data-layer="all" aria-pressed="true">All Layers</button>
+            <button type="button" class="layer-btn" data-layer="hardware" aria-pressed="false">Hardware &amp; PCB</button>
+            <button type="button" class="layer-btn" data-layer="firmware" aria-pressed="false">Firmware &amp; MCU</button>
+            <button type="button" class="layer-btn" data-layer="ros" aria-pressed="false">ROS 2 &amp; Vision</button>
+          </div>
+          <p class="inspector-readout" aria-live="polite">All layers: 4 systems across PCB hardware, MCU firmware, and ROS 2 control.</p>
+        </div>
+
+        <div class="project-stream">
+          <article class="project-entry project-entry-lead" data-layers="hardware firmware ros">
+            <div>
+              <h3><a href="projects/dexterous-hand.html">Dexterous Hand Teleoperation &amp; <code>ros2_control</code> Driver</a></h3>
+              <div class="project-meta-line">
+                <span>Renesas Electronics / RZ/V2H</span>
+                <span>ROS 2 Jazzy &middot; C++ / Python</span>
+              </div>
+              <p class="project-summary">
+                Custom C++ <code>SystemInterface</code> hardware plugin and ROS 2 Jazzy vision pipeline coupling MediaPipe, RTMPose, or HRNetv2 landmark estimation to an 8-DoF, 4-finger Pollen Robotics Amazing Hand over a 1 Mbps serial servo bus.
+              </p>
+              <ul class="spec-lines">
+                <li data-layer="hardware">
+                  <span class="spec-k">Actuation</span>
+                  <span class="spec-v">8-DoF Amazing Hand &middot; 8&times; Feetech SCS0009 serial servos</span>
+                </li>
+                <li data-layer="firmware">
+                  <span class="spec-k">Serial Protocol</span>
+                  <span class="spec-v">1 Mbps /dev/ttyACM0 broadcast Sync-Write (0x83)</span>
+                </li>
+                <li data-layer="ros">
+                  <span class="spec-k">Control &amp; Viz</span>
+                  <span class="spec-v">AmazingHandHardwareInterface &middot; Foxglove ws://localhost:8765</span>
+                </li>
+              </ul>
+              <div class="entry-links">
+                <a href="projects/dexterous-hand.html">Read technical note</a>
+                <a href="https://github.com/ecpasos/amazing_hand_ros2_control" target="_blank" rel="noopener noreferrer">Driver repository</a>
+                <a href="https://github.com/ecpasos/rzv_demo_dexhand" target="_blank" rel="noopener noreferrer">Demo repository</a>
+              </div>
+            </div>
+
+            <div class="diagram-plate">
+              <svg class="schematic-svg" viewBox="0 0 540 240" role="img" aria-label="Signal flow from V4L2 camera through landmark estimation and ros2_control C++ plugin to 8 SCS0009 servos and Foxglove Studio.">
+                <rect x="16" y="28" width="112" height="52" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="72" y="50" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">V4L2 Camera</text>
+                <text x="72" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#555c64">/image_raw</text>
+
+                <line x1="128" y1="54" x2="162" y2="54" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="162,54 155,50 155,58" fill="#1d5b63"/>
+
+                <rect x="164" y="28" width="152" height="52" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="240" y="50" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">Vision &amp; Landmarks</text>
+                <text x="240" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#555c64">MediaPipe / RTMPose</text>
+
+                <line x1="316" y1="54" x2="350" y2="54" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="350,54 343,50 343,58" fill="#1d5b63"/>
+
+                <rect x="352" y="28" width="172" height="52" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+                <text x="438" y="50" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">Foxglove Bridge</text>
+                <text x="438" y="67" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#1d5b63">ws://localhost:8765</text>
+
+                <line x1="240" y1="80" x2="240" y2="116" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="240,116 236,109 244,109" fill="#1d5b63"/>
+
+                <rect x="110" y="118" width="260" height="54" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="240" y="140" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">ros2_control SystemInterface</text>
+                <text x="240" y="158" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#555c64">servo = home +- flex + abd</text>
+
+                <line x1="240" y1="172" x2="240" y2="196" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="252" y="189" font-family="JetBrains Mono, monospace" font-size="10" fill="#1d5b63">1 Mbps Sync-Write 0x83</text>
+
+                <rect x="110" y="196" width="260" height="32" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="240" y="216" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">8&times; SCS0009 Servos (/dev/ttyACM0)</text>
+              </svg>
+              <p class="diagram-caption">Differential finger mapping and broadcast Sync-Write path in <code>AmazingHandHardwareInterface</code>.</p>
+            </div>
+          </article>
+
+          <article class="project-entry project-entry-row" data-layers="hardware firmware ros">
+            <div>
+              <h3><a href="projects/autonomous-mapping-rover.html">Autonomous Mapping Rover</a></h3>
+              <div class="project-meta-line">
+                <span>Cal Poly SLO &middot; EE Senior Project</span>
+                <span>2025</span>
+              </div>
+              <p class="project-summary">
+                Three-ESP32 distributed Mecanum rover paired with a ROS 2 Nav2 host for live LiDAR scan bridging, encoder/IMU odometry, collision gating, and frontier-based autonomous exploration.
+              </p>
+              <ul class="spec-lines">
+                <li data-layer="hardware">
+                  <span class="spec-k">Compute Nodes</span>
+                  <span class="spec-v">ESP32 Motor Ctrl + Dual-Core ESP32 TX + ESP32-S3 Station</span>
+                </li>
+                <li data-layer="firmware">
+                  <span class="spec-k">Firmware Loops</span>
+                  <span class="spec-v">20 kHz PWM &middot; ICM-20948 DMP PID &middot; PCNT &middot; ESP-NOW 250 B</span>
+                </li>
+                <li data-layer="ros">
+                  <span class="spec-k">ROS 2 Host</span>
+                  <span class="spec-v">/scan (512 bins) &middot; /odom TF &middot; 0.50 m stop &middot; Nav2 BFS</span>
+                </li>
+              </ul>
+              <div class="entry-links">
+                <a href="projects/autonomous-mapping-rover.html">Read technical note</a>
+                <a href="https://github.com/ecpasos/Autonomous_Mapping_Rover" target="_blank" rel="noopener noreferrer">Source repository</a>
+              </div>
+            </div>
+
+            <div class="diagram-plate">
+              <svg class="schematic-svg" viewBox="0 0 564 210" role="img" aria-label="Three-ESP32 wireless telemetry chain from Motor Controller and Data Transmitter via ESP-NOW to ESP32-S3 USB station and ROS 2 Nav2.">
+                <rect x="14" y="28" width="144" height="66" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="86" y="51" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Motor Controller</text>
+                <text x="86" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">20 kHz PWM + DMP PID</text>
+                <text x="86" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">4&times; Mecanum H-bridge</text>
+
+                <line x1="158" y1="61" x2="206" y2="61" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="182" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1d5b63">UART</text>
+                <text x="182" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#555c64">460.8k</text>
+
+                <rect x="208" y="28" width="144" height="66" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="280" y="51" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Data Transmitter</text>
+                <text x="280" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">Core 0: RPLIDAR</text>
+                <text x="280" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">Core 1: 4&times; PCNT + Yaw</text>
+
+                <line x1="352" y1="61" x2="404" y2="61" stroke="#1d5b63" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="378" y="53" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#1d5b63">ESP-NOW</text>
+
+                <rect x="406" y="28" width="144" height="66" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="478" y="51" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">ESP-S3 Station</text>
+                <text x="478" y="68" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">USB 921.6k CSV</text>
+                <text x="478" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">L, / E, packets</text>
+
+                <line x1="478" y1="94" x2="478" y2="128" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="478,128 474,121 482,121" fill="#1d5b63"/>
+
+                <rect x="142" y="130" width="408" height="52" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+                <text x="346" y="152" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">ROS 2 Host: control.py &amp; explorer.py</text>
+                <text x="346" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#1d5b63">/scan (512 bins) &middot; /odom TF &middot; 0.50 m safety &middot; Nav2 NavigateToPose</text>
+              </svg>
+              <p class="diagram-caption">Distributed ESP32 motor/telemetry links feeding the ROS 2 frontier explorer.</p>
+            </div>
+          </article>
+
+          <article class="project-entry project-entry-row" data-layers="hardware firmware">
+            <div>
+              <h3><a href="projects/me405-romi.html">ME405 Cooperative Mobile Robot</a></h3>
+              <div class="project-meta-line">
+                <span>Cal Poly SLO &middot; ME405</span>
+                <span>STM32 MicroPython</span>
+              </div>
+              <p class="project-summary">
+                Deterministic priority-scheduled MicroPython firmware on an STM32 Pyboard running line tracking, obstacle avoidance, and bump recovery across two 10 ms cooperative tasks.
+              </p>
+              <ul class="spec-lines">
+                <li data-layer="hardware">
+                  <span class="spec-k">Target &amp; Sensors</span>
+                  <span class="spec-v">STM32 Pyboard &middot; 7-ch ADC array &middot; BNO055 IMU &middot; encoders</span>
+                </li>
+                <li data-layer="firmware">
+                  <span class="spec-k">Scheduler</span>
+                  <span class="spec-v">10 ms cotask (task_sensor P2, task_motor P1) + task_share</span>
+                </li>
+                <li data-layer="firmware">
+                  <span class="spec-k">Control FSM</span>
+                  <span class="spec-v">LINE &middot; AVOID &middot; ALIGN &middot; BUMP + C4 Vin battery gain scaling</span>
+                </li>
+              </ul>
+              <div class="entry-links">
+                <a href="projects/me405-romi.html">Read technical note</a>
+                <a href="https://github.com/ecpasos/ME405_Romi" target="_blank" rel="noopener noreferrer">Source repository</a>
+              </div>
+            </div>
+
+            <div class="diagram-plate">
+              <svg class="schematic-svg" viewBox="0 0 540 190" role="img" aria-label="Priority-scheduled 10 ms MicroPython tasks feeding the 4-state motor controller state machine LINE, AVOID, ALIGN, and BUMP.">
+                <rect x="20" y="22" width="500" height="46" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="270" y="42" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">task_sensor (Priority 2, 10 ms)</text>
+                <text x="270" y="58" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#555c64">7-ch ADC centroid (-3..+3) &middot; L/R encoders &middot; BNO055 I2C heading &middot; C4 Vin</text>
+
+                <line x1="270" y1="68" x2="270" y2="96" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="270,96 266,89 274,89" fill="#1d5b63"/>
+                <text x="282" y="86" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">task_share queues</text>
+
+                <rect x="20" y="98" width="500" height="72" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="270" y="118" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#191c1f">task_motor (Priority 1, 10 ms) &mdash; 4-State FSM</text>
+
+                <rect x="42" y="130" width="96" height="28" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+                <text x="90" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#191c1f">LINE</text>
+
+                <line x1="138" y1="144" x2="164" y2="144" stroke="#191c1f" stroke-width="1.5"/>
+                <polygon points="164,144 158,140 158,148" fill="#191c1f"/>
+
+                <rect x="166" y="130" width="96" height="28" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="214" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#191c1f">AVOID</text>
+
+                <line x1="262" y1="144" x2="288" y2="144" stroke="#191c1f" stroke-width="1.5"/>
+                <polygon points="288,144 282,140 282,148" fill="#191c1f"/>
+
+                <rect x="290" y="130" width="96" height="28" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="338" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#191c1f">ALIGN</text>
+
+                <line x1="386" y1="144" x2="412" y2="144" stroke="#191c1f" stroke-width="1.5"/>
+                <polygon points="412,144 406,140 406,148" fill="#191c1f"/>
+
+                <rect x="414" y="130" width="86" height="28" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="457" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#191c1f">BUMP</text>
+              </svg>
+              <p class="diagram-caption">Cooperative <code>cotask</code> split isolating sensor sampling from motor FSM control.</p>
+            </div>
+          </article>
+
+          <article class="project-entry project-entry-row" data-layers="hardware ros">
+            <div>
+              <h3><a href="projects/pick-and-place.html">Autonomous Pick-and-Place Manipulator</a></h3>
+              <div class="project-meta-line">
+                <span>Cal Poly SLO &middot; EE 471</span>
+                <span>Python &middot; OpenCV &middot; RealSense</span>
+              </div>
+              <p class="project-summary">
+                Vision-guided color sorting on a 4-DOF ROBOTIS OpenManipulator-X using AprilTags camera-to-robot calibration, RealSense D435 depth localization, analytical IK, and quintic polynomial trajectories.
+              </p>
+              <ul class="spec-lines">
+                <li data-layer="hardware">
+                  <span class="spec-k">Arm &amp; Sensor</span>
+                  <span class="spec-v">OpenManipulator-X (XM430-W350) &middot; RealSense D435 (640&times;480)</span>
+                </li>
+                <li data-layer="ros">
+                  <span class="spec-k">Calibration</span>
+                  <span class="spec-v">AprilTags extrinsic transform (camera_robot_transform.npy)</span>
+                </li>
+                <li data-layer="ros">
+                  <span class="spec-k">Kinematics</span>
+                  <span class="spec-v">4-DOF analytical IK &middot; 6&times;6 quintic solver (498 pts / 2 s)</span>
+                </li>
+              </ul>
+              <div class="entry-links">
+                <a href="projects/pick-and-place.html">Read technical note</a>
+                <a href="https://github.com/ecpasos/Autonomous-Pick-and-Place-Robot" target="_blank" rel="noopener noreferrer">Source repository</a>
+              </div>
+            </div>
+
+            <div class="diagram-plate">
+              <svg class="schematic-svg" viewBox="0 0 540 190" role="img" aria-label="Vision-guided pick and place pipeline from RealSense D435 and AprilTags calibration through color sorting and 4-DOF IK to quintic trajectory execution.">
+                <rect x="16" y="32" width="114" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="73" y="54" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">RealSense D435</text>
+                <text x="73" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">640&times;480 @ 30 fps</text>
+
+                <line x1="130" y1="61" x2="152" y2="61" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="152,61 146,57 146,65" fill="#1d5b63"/>
+
+                <rect x="154" y="32" width="124" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="216" y="54" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">OpenCV + AprilTag</text>
+                <text x="216" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">R / O / B / Y spheres</text>
+
+                <line x1="278" y1="61" x2="300" y2="61" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="300,61 294,57 294,65" fill="#1d5b63"/>
+
+                <rect x="302" y="32" width="106" height="58" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+                <text x="355" y="54" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">4-DOF IK</text>
+                <text x="355" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">Robot.get_ik()</text>
+
+                <line x1="408" y1="61" x2="430" y2="61" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="430,61 424,57 424,65" fill="#1d5b63"/>
+
+                <rect x="432" y="32" width="92" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="478" y="54" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">XM430 Arm</text>
+                <text x="478" y="72" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">OpenManipulator</text>
+
+                <rect x="16" y="114" width="508" height="48" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="270" y="135" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">TrajPlanner.py: 4&times;4 Cubic &amp; 6&times;6 Quintic Linear Boundary Solver</text>
+                <text x="270" y="151" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">Zero endpoint velocity &amp; acceleration &middot; 498 intermediate waypoints per 2 s move</text>
+              </svg>
+              <p class="diagram-caption">Coordinate calibration, analytical inverse kinematics, and smooth quintic segment generation.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="experience-heading">Experience &amp; Education</h2>
+          <p>Chronological hardware, firmware, and robotics engineering record. <a href="resume.html">Open printable CV</a>.</p>
+        </div>
+
+        <div class="ledger-grid">
+          <ul class="role-list">
+            <li class="role-item">
+              <div class="role-head">
+                <h3>Systems Engineer Intern - ROS</h3>
+                <span class="role-dates">Jun 2026 &ndash; Present</span>
+              </div>
+              <p class="role-org">Renesas Electronics &middot; San Jose, CA</p>
+              <ul class="role-bullets">
+                <li>Engineered C-based firmware for the RA4T1 microcontroller, receiving wireless commands via BLE over UART and translating them into I2C commands to control a motor driver shield for stepper and DC motor applications.</li>
+                <li>Assembled and integrated an Amazing Hand 8-DoF robotic hand on Linux using the RZ/V2H MPU and Docker; authored custom C++ hardware control drivers and used Python to integrate MediaPipe hand detection with <code>ros2_control</code> for real-time hand-mimic tracking.</li>
+              </ul>
+            </li>
+
+            <li class="role-item">
+              <div class="role-head">
+                <h3>Associate Avionics Engineer</h3>
+                <span class="role-dates">Jan 2026 &ndash; May 2026</span>
+              </div>
+              <p class="role-org">Astranis Space Technologies &middot; San Francisco, CA</p>
+              <ul class="role-bullets">
+                <li>Designed and laid out two GaNFET load switch EGSE boards in Altium to model flight-representative power switching.</li>
+                <li>Led cross-functional schematic review for upcoming flight avionics board, coordinating with thermal, software, harnessing, and avionics teams.</li>
+                <li>Wrote OpenHTF Python code for hardware validation of shift registers, pressure transducer amplifiers, and valve actuation.</li>
+              </ul>
+            </li>
+
+            <li class="role-item">
+              <div class="role-head">
+                <h3>Robotic Production Intern</h3>
+                <span class="role-dates">Nov 2025 &ndash; Dec 2025</span>
+              </div>
+              <p class="role-org">Matic Robots &middot; Mountain View, CA</p>
+              <ul class="role-bullets">
+                <li>Assembled complex robotic systems and subassemblies to daily production, safety, and quality targets.</li>
+                <li>Troubleshot and repaired defective inventory via root-cause failure analysis and rework while collaborating across teams to clear production roadblocks.</li>
+              </ul>
+            </li>
+
+            <li class="role-item">
+              <div class="role-head">
+                <h3>Materials Compliance Intern</h3>
+                <span class="role-dates">Jun 2024 &ndash; Sep 2024</span>
+              </div>
+              <p class="role-org">Ecoreal, LLC</p>
+              <ul class="role-bullets">
+                <li>Assisted in client consulting for LEED and environmental building standards; prepared technical documentation and Excel compliance trackers.</li>
+                <li>Conducted QA testing for Green Canary Software and AI prompt testing for document analysis workflows.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <aside class="credentials-panel" aria-label="Education and credentials">
+            <h3>Education &amp; Credentials</h3>
+
+            <div class="edu-item">
+              <h4>San José State University</h4>
+              <p>MS, Electrical Engineering</p>
+              <p class="mono">Aug 2025 &ndash; Dec 2026</p>
+            </div>
+
+            <div class="edu-item">
+              <h4>Cal Poly San Luis Obispo</h4>
+              <p>BS, Electrical and Electronics Engineering</p>
+              <p class="mono">Sep 2021 &ndash; Jun 2025</p>
+            </div>
+
+            <ul class="cred-list">
+              <li><strong>Certification:</strong> Fundamentals of Engineering (FE)</li>
+              <li><strong>License:</strong> Amateur Radio License</li>
+              <li><strong>Honor:</strong> Eagle Scout Award</li>
+              <li><strong>Core Focus:</strong> Robotics, Embedded Systems, Controls, Signal Processing, Autonomous Systems</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Direct Contact</h2>
+          <p>
+            San Francisco Bay Area. Open to robotics, embedded firmware, and avionics hardware engineering roles.
+          </p>
+          <div class="action-row">
+            <a class="btn-primary" href="mailto:eugiep@gmail.com">Email Eugenio</a>
+            <a class="btn-secondary" href="contact.html">Contact &amp; Links Page</a>
+          </div>
+        </div>
+
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:eugiep@gmail.com">eugiep@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy-email="eugiep@gmail.com">Copy email</button>
+          </li>
+          <li>
+            <a href="https://github.com/ecpasos" target="_blank" rel="noopener noreferrer">github.com/ecpasos</a>
+            <span class="mono">Source code</span>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/eugenio-pasos" target="_blank" rel="noopener noreferrer">linkedin.com/in/eugenio-pasos</a>
+            <span class="mono">LinkedIn</span>
+          </li>
+          <li>
+            <a href="resume.html">Curriculum Vitae (HTML / Print PDF)</a>
+            <span class="mono">Resume</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-colophon">
+        <span>Eugenio Pasos &middot; ecpasos.github.io</span>
+        <span>All system metrics, dates, and diagrams traced directly to verified work and public repositories.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

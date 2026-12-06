@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curriculum Vitae — Eugenio Pasos</title>
+  <meta name="description" content="Curriculum vitae of Eugenio Pasos: electrical engineering, avionics PCB design, embedded firmware, and ROS 2 robotics systems.">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-wordmark" href="index.html">Eugenio Pasos</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="resume.html" aria-current="page">Resume</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <div class="resume-toolbar no-print">
+      <a class="back-link" href="index.html">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+        </svg>
+        Back to Portfolio
+      </a>
+      <div class="action-row">
+        <button type="button" class="btn-primary" data-print-resume>Print / Save PDF</button>
+        <button type="button" class="btn-secondary" data-copy-email="eugiep@gmail.com">Copy email</button>
+      </div>
+    </div>
+
+    <header class="article-header">
+      <h1>Eugenio Pasos</h1>
+      <p class="article-subtitle">Systems Engineer Intern at Renesas Electronics &middot; MSEE Student at San José State University</p>
+      <div class="resume-contact-line">
+        <span>San Francisco Bay Area</span>
+        <a href="mailto:eugiep@gmail.com">eugiep@gmail.com</a>
+        <a href="https://github.com/ecpasos" target="_blank" rel="noopener noreferrer">github.com/ecpasos</a>
+        <a href="https://www.linkedin.com/in/eugenio-pasos" target="_blank" rel="noopener noreferrer">linkedin.com/in/eugenio-pasos</a>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <h2>Experience</h2>
+      <ul class="role-list">
+        <li class="role-item">
+          <div class="role-head">
+            <h3>Systems Engineer Intern - ROS</h3>
+            <span class="role-dates">Jun 2026 &ndash; Present</span>
+          </div>
+          <p class="role-org">Renesas Electronics &middot; San Jose, CA</p>
+          <ul class="role-bullets">
+            <li>Engineered C-based firmware for the RA4T1 microcontroller, receiving wireless commands via BLE over UART and translating them into I2C commands to control a motor driver shield for stepper and DC motor applications.</li>
+            <li>Assembled and integrated an Amazing Hand 8-DoF robotic hand on Linux using the RZ/V2H MPU and Docker; authored custom C++ hardware control drivers and used Python to integrate MediaPipe hand detection with <code>ros2_control</code> for real-time hand-mimic tracking.</li>
+          </ul>
+        </li>
+
+        <li class="role-item">
+          <div class="role-head">
+            <h3>Associate Avionics Engineer</h3>
+            <span class="role-dates">Jan 2026 &ndash; May 2026</span>
+          </div>
+          <p class="role-org">Astranis Space Technologies &middot; San Francisco, CA</p>
+          <ul class="role-bullets">
+            <li>Designed and laid out two GaNFET load switch EGSE boards in Altium to model flight-representative power switching.</li>
+            <li>Led cross-functional schematic review for upcoming flight avionics board, coordinating with thermal, software, harnessing, and avionics teams to ensure proper board design.</li>
+            <li>Wrote OpenHTF Python code for hardware validation for shift registers, pressure transducer amplifiers, and valve actuation.</li>
+          </ul>
+        </li>
+
+        <li class="role-item">
+          <div class="role-head">
+            <h3>Robotic Production Intern</h3>
+            <span class="role-dates">Nov 2025 &ndash; Dec 2025</span>
+          </div>
+          <p class="role-org">Matic Robots &middot; Mountain View, CA</p>
+          <ul class="role-bullets">
+            <li>Assembled complex systems and components using hand tools to high quality, safety, and daily production targets.</li>
+            <li>Troubleshot and repaired defective inventory via root-cause failure analysis and rework while collaborating across teams to clear production roadblocks.</li>
+          </ul>
+        </li>
+
+        <li class="role-item">
+          <div class="role-head">
+            <h3>Materials Compliance Intern</h3>
+            <span class="role-dates">Jun 2024 &ndash; Sep 2024</span>
+          </div>
+          <p class="role-org">Ecoreal, LLC</p>
+          <ul class="role-bullets">
+            <li>Assisted in client consulting for LEED and environmental building standards; prepared support documentation and Excel compliance trackers.</li>
+            <li>Conducted QA testing for Green Canary Software and AI prompt testing for document analysis.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2>Education</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Institution</th>
+              <th>Degree</th>
+              <th>Dates</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>San José State University</td>
+              <td>MS, Electrical Engineering</td>
+              <td class="mono">Aug 2025 &ndash; Dec 2026</td>
+            </tr>
+            <tr>
+              <td>California Polytechnic State University&ndash;San Luis Obispo</td>
+              <td>BS, Electrical and Electronics Engineering</td>
+              <td class="mono">Sep 2021 &ndash; Jun 2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Selected Robotics &amp; Embedded Projects</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Verified Scope</th>
+              <th>Technical Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dexterous Hand Teleoperation</td>
+              <td>C++ <code>ros2_control</code> <code>SystemInterface</code>, 1 Mbps Sync-Write (<code>0x83</code>), MediaPipe/RTMPose/HRNetv2 on Renesas RZ/V2H, Foxglove Bridge</td>
+              <td><a href="projects/dexterous-hand.html">dexterous-hand</a></td>
+            </tr>
+            <tr>
+              <td>Autonomous Mapping Rover</td>
+              <td>Three-ESP32 ESP-NOW / UART / USB topology, 20 kHz PWM, ICM-20948 DMP PID, hardware <code>PCNT</code> odometry, Nav2 frontier BFS explorer</td>
+              <td><a href="projects/autonomous-mapping-rover.html">autonomous-mapping-rover</a></td>
+            </tr>
+            <tr>
+              <td>ME405 Cooperative Mobile Robot</td>
+              <td>STM32 Pyboard MicroPython, <code>10 ms</code> cooperative <code>cotask</code> scheduler, 7-ch ADC centroid, BNO055 I2C IMU, 4-state FSM</td>
+              <td><a href="projects/me405-romi.html">me405-romi</a></td>
+            </tr>
+            <tr>
+              <td>Autonomous Pick-and-Place Manipulator</td>
+              <td>ROBOTIS OpenManipulator-X (<code>XM430-W350</code>), RealSense D435, AprilTags extrinsic calibration, 4-DOF IK, quintic trajectory solver</td>
+              <td><a href="projects/pick-and-place.html">pick-and-place</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Technical Focus &amp; Credentials</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr>
+              <th>Focus Areas</th>
+              <td>Robotics, Embedded Systems, Controls, Signal Processing, Autonomous Systems</td>
+            </tr>
+            <tr>
+              <th>Verified Tools &amp; Stack</th>
+              <td>Microcontrollers (Renesas RA4T1, ESP32/ESP32-S3, STM32), RZ/V2H Linux, ROS 2 Jazzy, <code>ros2_control</code>, Foxglove, Docker, Altium Designer, OpenHTF, C, C++, Python, MicroPython, OpenCV</td>
+            </tr>
+            <tr>
+              <th>Certifications &amp; Honors</th>
+              <td>Fundamentals of Engineering (FE) &middot; Amateur Radio License &middot; Eagle Scout Award</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-colophon">
+        <span>Eugenio Pasos &middot; <a href="index.html">Portfolio</a> &middot; <a href="contact.html">Contact</a></span>
+        <span>Use Print / Save PDF above to export a clean letter-size copy.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
