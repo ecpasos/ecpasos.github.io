@@ -1,63 +1,61 @@
 (function () {
   "use strict";
 
-  var LAYER_READOUTS = {
-    all: "All layers: 4 systems across PCB hardware, MCU firmware, and ROS 2 control.",
-    hardware: "Hardware & PCB: 4 systems — 8-DoF hand mechanics, 3-ESP32 rover, STM32 Pyboard, OpenManipulator-X.",
-    firmware: "Firmware & MCU: 3 systems — Feetech 1 Mbps sync-write, 20 kHz ESP32/ESP-NOW, 10 ms MicroPython FSM.",
-    ros: "ROS 2 & Vision: 3 systems — ros2_control + MediaPipe/Foxglove, Nav2 frontier explorer, RealSense IK."
-  };
-
-  function initLayerInspector() {
-    var buttons = document.querySelectorAll(".layer-btn[data-layer]");
-    var entries = document.querySelectorAll(".project-entry[data-layers]");
-    var readout = document.querySelector(".inspector-readout");
-
-    if (!buttons.length || !entries.length) {
+  // Project console: tabs on wide screens, a plain stacked list otherwise.
+  function initConsole() {
+    var root = document.querySelector("[data-console]");
+    if (!root || !window.matchMedia) {
       return;
     }
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = tabs.map(function (tab) {
+      return document.getElementById(tab.getAttribute("aria-controls"));
+    });
+    var wide = window.matchMedia("(min-width: 60rem)");
+    var current = 0;
 
-    function applyLayer(selectedLayer) {
-      buttons.forEach(function (btn) {
-        var isMatch = btn.getAttribute("data-layer") === selectedLayer;
-        btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
-      });
-
-      entries.forEach(function (entry) {
-        var rawLayers = entry.getAttribute("data-layers") || "";
-        var layers = rawLayers.split(/\s+/).filter(Boolean);
-        var specRows = entry.querySelectorAll(".spec-lines li[data-layer]");
-
-        if (selectedLayer === "all") {
-          entry.classList.remove("is-dimmed", "is-highlighted");
-        } else if (layers.indexOf(selectedLayer) !== -1) {
-          entry.classList.remove("is-dimmed");
-          entry.classList.add("is-highlighted");
+    function render() {
+      root.classList.toggle("is-tabbed", wide.matches);
+      tabs.forEach(function (tab, i) {
+        var on = i === current;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = wide.matches && !on;
+        if (wide.matches) {
+          panels[i].setAttribute("role", "tabpanel");
         } else {
-          entry.classList.add("is-dimmed");
-          entry.classList.remove("is-highlighted");
+          panels[i].removeAttribute("role");
         }
-
-        specRows.forEach(function (row) {
-          var rowLayer = row.getAttribute("data-layer");
-          if (selectedLayer !== "all" && rowLayer === selectedLayer) {
-            row.classList.add("is-layer-match");
-          } else {
-            row.classList.remove("is-layer-match");
-          }
-        });
       });
-
-      if (readout && LAYER_READOUTS[selectedLayer]) {
-        readout.textContent = LAYER_READOUTS[selectedLayer];
-      }
     }
 
-    buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        applyLayer(btn.getAttribute("data-layer"));
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () {
+        current = i;
+        render();
+      });
+      tab.addEventListener("keydown", function (event) {
+        var last = tabs.length - 1;
+        var next = {
+          ArrowDown: i === last ? 0 : i + 1,
+          ArrowUp: i === 0 ? last : i - 1,
+          Home: 0,
+          End: last
+        }[event.key];
+        if (next === undefined) {
+          return;
+        }
+        event.preventDefault();
+        current = next;
+        render();
+        tabs[next].focus();
       });
     });
+
+    if (wide.addEventListener) {
+      wide.addEventListener("change", render);
+    }
+    render();
   }
 
   function copyTextFallback(text) {
@@ -130,7 +128,7 @@
     });
   }
 
-  initLayerInspector();
+  initConsole();
   initCopyButtons();
   initPrintButtons();
 })();
