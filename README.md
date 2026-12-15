@@ -11,7 +11,7 @@ Static personal engineering portfolio hosted via GitHub Pages at [https://ecpaso
   - `projects/me405-romi.html`
   - `projects/pick-and-place.html`
   - `projects/adas-mini.html`
-- `resume.html` — Print-ready HTML curriculum vitae.
+- `resume.html` — Print-ready HTML resume.
 - `contact.html` — Direct contact and repository links.
 - `assets/css/` — Self-hosted font faces (`fonts.css`) and design system styles (`site.css`).
 - `assets/js/main.js` — Vanilla JS for the signal-layer inspector, email copy button, and print action.
