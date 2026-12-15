@@ -71,7 +71,7 @@
       <div class="container">
         <div class="section-header">
           <h2 id="projects-heading">Selected Systems</h2>
-          <p>Four verified hardware and software builds documented directly from public source repositories at <a href="https://github.com/ecpasos" target="_blank" rel="noopener noreferrer">github.com/ecpasos</a>.</p>
+          <p>Five hardware and software builds documented directly from their public source repositories. More at <a href="https://github.com/ecpasos" target="_blank" rel="noopener noreferrer">github.com/ecpasos</a>.</p>
         </div>
 
         <div class="inspector-bar" role="region" aria-label="Signal-layer filter">
@@ -81,7 +81,7 @@
             <button type="button" class="layer-btn" data-layer="firmware" aria-pressed="false">Firmware &amp; MCU</button>
             <button type="button" class="layer-btn" data-layer="ros" aria-pressed="false">ROS 2 &amp; Vision</button>
           </div>
-          <p class="inspector-readout" aria-live="polite">All layers: 4 systems across PCB hardware, MCU firmware, and ROS 2 control.</p>
+          <p class="inspector-readout" aria-live="polite">All layers: 5 systems across PCB and FPGA hardware, MCU firmware, ROS 2 control, and vision.</p>
         </div>
 
         <div class="project-stream">
@@ -348,6 +348,87 @@
                 <text x="457" y="148" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#191c1f">BUMP</text>
               </svg>
               <p class="diagram-caption">Cooperative <code>cotask</code> split isolating sensor sampling from motor FSM control.</p>
+            </div>
+          </article>
+
+          <article class="project-entry project-entry-row" data-layers="hardware ros">
+            <div>
+              <h3><a href="projects/adas-mini.html">ADAS Mini: FPGA Vision Pipeline</a></h3>
+              <div class="project-meta-line">
+                <span>Team project &middot; In development</span>
+                <span>AMD Kria KV260 &middot; Vitis AI 3.5</span>
+              </div>
+              <p class="project-summary">
+                Live 720p camera-to-HDMI pipeline on a Kria KV260, with MIPI capture and image processing in FPGA fabric and a DPU B4096 inference core built into the same bitstream. Object detection is the next stage.
+              </p>
+              <ul class="spec-lines">
+                <li data-layer="hardware">
+                  <span class="spec-k">FPGA Fabric</span>
+                  <span class="spec-v">MIPI CSI-2 RX &middot; demosaic &middot; gamma LUT &middot; AXI VDMA &middot; DPU B4096</span>
+                </li>
+                <li data-layer="hardware">
+                  <span class="spec-k">Embedded Linux</span>
+                  <span class="spec-v">PetaLinux 2023.1 &middot; device-tree overlay &middot; Vitis AI recipes</span>
+                </li>
+                <li data-layer="ros">
+                  <span class="spec-k">Video Path</span>
+                  <span class="spec-v">Pcam 5C 1280&times;720 &middot; V4L2 &middot; OpenCV &middot; GStreamer to HDMI</span>
+                </li>
+              </ul>
+              <div class="entry-links">
+                <a href="projects/adas-mini.html">Read technical note</a>
+                <a href="https://github.com/jsnhynh/ADAS_Mini" target="_blank" rel="noopener noreferrer">Source repository</a>
+              </div>
+            </div>
+
+            <div class="diagram-plate">
+              <svg class="schematic-svg" viewBox="0 0 540 222" role="img" aria-label="Pcam 5C video through FPGA MIPI CSI-2, demosaic, gamma and VDMA blocks into DDR, then through Python color correction to HDMI, with the DPU B4096 attached to DDR for planned detection.">
+                <rect x="16" y="24" width="104" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="68" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Pcam 5C</text>
+                <text x="68" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">2-lane MIPI</text>
+
+                <line x1="120" y1="53" x2="142" y2="53" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="142,53 136,49 136,57" fill="#1d5b63"/>
+
+                <rect x="144" y="24" width="104" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="196" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">CSI-2 RX</text>
+                <text x="196" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">RAW8</text>
+
+                <line x1="248" y1="53" x2="270" y2="53" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="270,53 264,49 264,57" fill="#1d5b63"/>
+
+                <rect x="272" y="24" width="124" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="334" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Demosaic + Gamma</text>
+                <text x="334" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">RGB888</text>
+
+                <line x1="396" y1="53" x2="418" y2="53" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="418,53 412,49 412,57" fill="#1d5b63"/>
+
+                <rect x="420" y="24" width="104" height="58" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="472" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">AXI VDMA</text>
+                <text x="472" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">1280&times;720</text>
+
+                <line x1="472" y1="82" x2="472" y2="114" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="472,114 468,107 476,107" fill="#1d5b63"/>
+
+                <rect x="16" y="116" width="508" height="34" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="270" y="138" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">PS DDR4 Memory</text>
+
+                <line x1="144" y1="150" x2="144" y2="168" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="144,168 140,161 148,161" fill="#1d5b63"/>
+
+                <line x1="396" y1="150" x2="396" y2="168" stroke="#1d5b63" stroke-width="1.5"/>
+                <polygon points="396,168 392,161 400,161" fill="#1d5b63"/>
+
+                <rect x="16" y="170" width="256" height="46" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+                <text x="144" y="192" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">kv260cam.py &rarr; HDMI</text>
+                <text x="144" y="209" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">V4L2 &middot; OpenCV &middot; GStreamer</text>
+
+                <rect x="288" y="170" width="236" height="46" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+                <text x="406" y="192" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">DPU B4096</text>
+                <text x="406" y="209" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">detection not yet integrated</text>
+              </svg>
+              <p class="diagram-caption">FPGA capture path into shared DDR, feeding the live HDMI output.</p>
             </div>
           </article>
         </div>

@@ -10,6 +10,7 @@ Static personal engineering portfolio hosted via GitHub Pages at [https://ecpaso
   - `projects/autonomous-mapping-rover.html`
   - `projects/me405-romi.html`
   - `projects/pick-and-place.html`
+  - `projects/adas-mini.html`
 - `resume.html` — Print-ready HTML curriculum vitae.
 - `contact.html` — Direct contact and repository links.
 - `assets/css/` — Self-hosted font faces (`fonts.css`) and design system styles (`site.css`).

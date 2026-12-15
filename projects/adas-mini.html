@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADAS Mini: FPGA Vision Pipeline — Eugenio Pasos</title>
+  <meta name="description" content="Live 720p camera-to-HDMI pipeline on an AMD Kria KV260 with FPGA image processing and a DPU B4096 core for planned object detection.">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-wordmark" href="../index.html">Eugenio Pasos</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <a class="back-link" href="../index.html#projects">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      Back to Selected Systems
+    </a>
+
+    <header class="article-header">
+      <h1>ADAS Mini: FPGA Vision Pipeline</h1>
+      <p class="article-subtitle">
+        Live 720p camera-to-HDMI video on an AMD Kria KV260, with capture and image processing in FPGA fabric and a DPU B4096 core in place for upcoming object detection.
+      </p>
+      <div class="article-meta">
+        <span>Context: Team project &middot; In development</span>
+        <span>Stack: Vivado 2023.1, PetaLinux 2023.1, Vitis AI 3.5, Python, OpenCV, GStreamer</span>
+        <span><a href="https://github.com/jsnhynh/ADAS_Mini" target="_blank" rel="noopener noreferrer">ADAS_Mini</a></span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <h2>Camera-to-Display Architecture</h2>
+      <p>
+        The FPGA receives the camera stream, converts it to RGB, and writes each frame to DDR memory. Software on the KV260's Arm cores reads those frames, corrects their color, and drives the HDMI output. The DPU shares the same memory, so a detector can be added beside the working video path.
+      </p>
+
+      <div class="diagram-plate article-figure">
+        <svg class="schematic-svg" viewBox="0 0 720 250" role="img" aria-label="Pcam 5C video through FPGA MIPI CSI-2, demosaic, gamma and VDMA blocks into DDR, then through Python color correction to HDMI, with the DPU B4096 attached to DDR for planned detection.">
+          <rect x="24" y="24" width="112" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="80" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Pcam 5C</text>
+          <text x="80" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">OV5640</text>
+          <text x="80" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">2-lane MIPI</text>
+
+          <line x1="136" y1="55" x2="158" y2="55" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="158,55 152,51 152,59" fill="#1d5b63"/>
+
+          <rect x="160" y="24" width="112" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="216" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">CSI-2 RX</text>
+          <text x="216" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">RAW8</text>
+
+          <line x1="272" y1="55" x2="294" y2="55" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="294,55 288,51 288,59" fill="#1d5b63"/>
+
+          <rect x="296" y="24" width="112" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="352" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Demosaic</text>
+          <text x="352" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">RGB888</text>
+
+          <line x1="408" y1="55" x2="430" y2="55" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="430,55 424,51 424,59" fill="#1d5b63"/>
+
+          <rect x="432" y="24" width="112" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="488" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Gamma LUT</text>
+          <text x="488" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">+ byte reorder</text>
+
+          <line x1="544" y1="55" x2="566" y2="55" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="566,55 560,51 560,59" fill="#1d5b63"/>
+
+          <rect x="568" y="24" width="128" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="632" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">AXI VDMA</text>
+          <text x="632" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">1280&times;720</text>
+          <text x="632" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">S_AXI_HP2</text>
+
+          <line x1="632" y1="86" x2="632" y2="124" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="632,124 628,117 636,117" fill="#1d5b63"/>
+
+          <rect x="24" y="126" width="672" height="34" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="360" y="148" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12.5" font-weight="700" fill="#191c1f">PS DDR4 Memory</text>
+
+          <line x1="192" y1="160" x2="192" y2="186" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="192,186 188,179 196,179" fill="#1d5b63"/>
+          <text x="204" y="176" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">/dev/video0</text>
+
+          <line x1="528" y1="160" x2="528" y2="186" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="528,186 524,179 532,179" fill="#1d5b63"/>
+          <text x="540" y="176" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">HP0 / HP1</text>
+
+          <rect x="24" y="188" width="336" height="48" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+          <text x="192" y="210" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">kv260cam.py &rarr; DisplayPort controller &rarr; HDMI</text>
+          <text x="192" y="227" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">V4L2 &middot; OpenCV color fix &middot; GStreamer kmssink</text>
+
+          <rect x="384" y="188" width="312" height="48" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="540" y="210" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">DPU B4096 (DPUCZDX8G)</text>
+          <text x="540" y="227" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">in bitstream &middot; detection not yet integrated</text>
+        </svg>
+        <p class="diagram-caption">Camera path through the FPGA into shared DDR, with separate connections for display software and the DPU.</p>
+      </div>
+
+      <h2>Hardware &amp; Software Interfaces</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>Implementation</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Camera Input</td>
+              <td>Digilent Pcam 5C (OV5640), MIPI CSI-2 RX</td>
+              <td>Receives <code>RAW8</code> video at <code>1280&times;720</code> over two data lanes; the sensor is configured over I2C</td>
+            </tr>
+            <tr>
+              <td>Image Processing</td>
+              <td><code>v_demosaic</code>, <code>v_gamma_lut</code>, AXI4-Stream subset converter</td>
+              <td>Converts Bayer data to <code>RGB888</code>, applies gamma, and reorders the color bytes</td>
+            </tr>
+            <tr>
+              <td>Memory Transfer</td>
+              <td>AXI VDMA on <code>S_AXI_HP2</code></td>
+              <td>Writes frames to DDR, where Linux exposes them as <code>/dev/video0</code></td>
+            </tr>
+            <tr>
+              <td>Inference Core</td>
+              <td>DPUCZDX8G, <code>B4096</code></td>
+              <td>Included in the bitstream with data ports on <code>HP0</code> and <code>HP1</code>; clocked at <code>200 MHz</code> with <code>400 MHz</code> DSPs</td>
+            </tr>
+            <tr>
+              <td>Linux Image</td>
+              <td>PetaLinux 2023.1, device-tree overlay</td>
+              <td>Adds the camera and DPU kernel drivers and Vitis AI 3.5 recipes; the overlay loads the bitstream at run time</td>
+            </tr>
+            <tr>
+              <td>Camera &amp; Display Tool</td>
+              <td><code>kv260cam.py</code></td>
+              <td>Configures the media pipeline, corrects color with OpenCV, and sends frames to HDMI through GStreamer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Keeping the Video Live</h2>
+      <p>
+        <code>kv260cam.py</code> runs capture, color correction, and HDMI output in separate threads. One-slot mailboxes connect them, and a new frame replaces any frame still waiting. Slow processing therefore skips frames instead of building up delay or starving the camera driver of buffers.
+      </p>
+
+      <h2>Status &amp; Next Steps</h2>
+      <p>
+        Live video to HDMI works. The DPU is in the bitstream, but the repository does not yet include a detection model or inference code. A design note in the repository proposes two further changes:
+      </p>
+      <ul>
+        <li><strong>Hardware downscaling:</strong> split the stream in the FPGA and write a second <code>512&times;288</code> copy to memory for the detector, removing the resize step from the CPU.</li>
+        <li><strong>Hardware overlay:</strong> draw detection boxes on the DisplayPort controller's graphics layer, so the CPU no longer draws into every full-size frame.</li>
+      </ul>
+    </article>
+
+    <nav class="article-nav" aria-label="Project navigation">
+      <a href="me405-romi.html">Previous: ME405 Mobile Robot</a>
+      <a href="../index.html#projects">Back to Selected Systems</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-colophon">
+        <span>Eugenio Pasos &middot; <a href="../index.html">Portfolio</a> &middot; <a href="../resume.html">Resume</a></span>
+        <span>Source: <a href="https://github.com/jsnhynh/ADAS_Mini" target="_blank" rel="noopener noreferrer">github.com/jsnhynh/ADAS_Mini</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

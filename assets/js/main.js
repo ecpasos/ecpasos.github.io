@@ -2,10 +2,10 @@
   "use strict";
 
   var LAYER_READOUTS = {
-    all: "All layers: 4 systems across PCB hardware, MCU firmware, and ROS 2 control.",
-    hardware: "Hardware & PCB: 4 systems — 8-DoF hand mechanics, 3-ESP32 rover, STM32 Pyboard, OpenManipulator-X.",
+    all: "All layers: 5 systems across PCB and FPGA hardware, MCU firmware, ROS 2 control, and vision.",
+    hardware: "Hardware & PCB: 5 systems — 8-DoF hand mechanics, 3-ESP32 rover, STM32 Pyboard, OpenManipulator-X, Kria KV260 FPGA.",
     firmware: "Firmware & MCU: 3 systems — Feetech 1 Mbps sync-write, 20 kHz ESP32/ESP-NOW, 10 ms MicroPython FSM.",
-    ros: "ROS 2 & Vision: 3 systems — ros2_control + MediaPipe/Foxglove, Nav2 frontier explorer, RealSense IK."
+    ros: "ROS 2 & Vision: 4 systems — ros2_control + MediaPipe/Foxglove, Nav2 frontier explorer, RealSense IK, KV260 720p camera pipeline."
   };
 
   function initLayerInspector() {
