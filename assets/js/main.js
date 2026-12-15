@@ -2,9 +2,9 @@
   "use strict";
 
   var LAYER_READOUTS = {
-    all: "All layers: 5 systems across PCB and FPGA hardware, MCU firmware, ROS 2 control, and vision.",
-    hardware: "Hardware & PCB: 5 systems — 8-DoF hand mechanics, 3-ESP32 rover, STM32 Pyboard, OpenManipulator-X, Kria KV260 FPGA.",
-    firmware: "Firmware & MCU: 3 systems — Feetech 1 Mbps sync-write, 20 kHz ESP32/ESP-NOW, 10 ms MicroPython FSM.",
+    all: "All layers: 6 systems across PCB and FPGA hardware, MCU firmware, ROS 2 control, and vision.",
+    hardware: "Hardware & PCB: 6 systems — 8-DoF hand mechanics, 3-ESP32 rover, OpenManipulator-X, Kria KV260 FPGA, Volvo cluster DACs, STM32 Pyboard.",
+    firmware: "Firmware & MCU: 4 systems — Feetech 1 Mbps sync-write, 20 kHz ESP32/ESP-NOW, dual-STM32 CAN link, 10 ms MicroPython FSM.",
     ros: "ROS 2 & Vision: 4 systems — ros2_control + MediaPipe/Foxglove, Nav2 frontier explorer, RealSense IK, KV260 720p camera pipeline."
   };
 

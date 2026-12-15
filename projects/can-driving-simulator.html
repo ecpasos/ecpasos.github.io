@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAN Driving Simulator — Eugenio Pasos</title>
+  <meta name="description" content="Two STM32 boards linking an accelerator pedal and DC motor to a Volvo instrument cluster over CAN, with SPI DAC needle control.">
+  <link rel="stylesheet" href="../assets/css/fonts.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-wordmark" href="../index.html">Eugenio Pasos</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html#projects" aria-current="page">Projects</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../resume.html">Resume</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="article-wrap">
+    <a class="back-link" href="../index.html#projects">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+      Back to Selected Systems
+    </a>
+
+    <header class="article-header">
+      <h1>CAN Driving Simulator</h1>
+      <p class="article-subtitle">
+        Two STM32 boards, a real accelerator pedal, and a Volvo instrument cluster. Pressing the pedal revs a DC motor, and its RPM and gear travel over CAN to move the dashboard needles.
+      </p>
+      <div class="article-meta">
+        <span>Context: Cal Poly SLO &middot; EE 329 &middot; Three-person team &middot; Spring 2024</span>
+        <span>Stack: C, STM32L4A6ZG, CAN, SPI, ADC, PWM</span>
+        <span><a href="https://github.com/ecpasos/CAN_driving_simulator" target="_blank" rel="noopener noreferrer">CAN_driving_simulator</a></span>
+        <span><a href="https://docs.google.com/document/d/1GiuvzU55RaK8UKFyWe8OCcWiLR3vwVYvSeskBGOpfLI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Project report</a></span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      <figure class="figure-plate figure-plate-natural article-figure">
+        <img
+          src="../assets/images/can-driving-simulator.jpg"
+          width="1134"
+          height="1166"
+          alt="Volvo instrument cluster wired to two Nucleo boards, breadboards, an accelerator pedal, and a spinning DC motor."
+        >
+        <figcaption>The complete bench setup, with the motor running and both dashboard needles driven.</figcaption>
+      </figure>
+
+      <h2>My Contribution</h2>
+      <p>
+        I worked on the dashboard dials and the pedal measurement. Teammates handled the powertrain firmware, motor hardware, and CAN communication.
+      </p>
+      <ul>
+        <li>Built the DAC circuit and wrote the SPI driver that controls the two dials.</li>
+        <li>Soldered the connections to the dials and calibrated the needle positions.</li>
+        <li>Set up the differential voltage measurement for the accelerator pedal.</li>
+      </ul>
+
+      <h2>Two-ECU Architecture</h2>
+      <p>
+        The work is split between two electronic control units, as in a car. The powertrain board reads the driver's inputs and runs the motor. The infotainment board receives RPM and gear, then converts them to needle positions.
+      </p>
+
+      <div class="diagram-plate article-figure">
+        <svg class="schematic-svg" viewBox="0 0 720 232" role="img" aria-label="Accelerator pedal and gear selector feed the powertrain STM32, which drives a DC motor and sends RPM and gear over CAN to the infotainment STM32, which moves the dashboard needles through four SPI DACs.">
+          <rect x="24" y="24" width="170" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="109" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Driver Inputs</text>
+          <text x="109" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">pedal: ADC2 differential</text>
+          <text x="109" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">gear pot: ADC1</text>
+
+          <line x1="194" y1="55" x2="242" y2="55" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="242,55 236,51 236,59" fill="#1d5b63"/>
+
+          <rect x="244" y="24" width="232" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="360" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Powertrain ECU</text>
+          <text x="360" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">NUCLEO-L4A6ZG</text>
+          <text x="360" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">motor, gears, RPM estimate</text>
+
+          <line x1="476" y1="55" x2="524" y2="55" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="524,55 518,51 518,59" fill="#1d5b63"/>
+
+          <rect x="526" y="24" width="170" height="62" fill="#fbfaf7" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="611" y="46" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">DC Motor</text>
+          <text x="611" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">TIM2 100 Hz PWM</text>
+          <text x="611" y="78" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">L293D driver</text>
+
+          <line x1="360" y1="86" x2="360" y2="142" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="360,142 356,135 364,135" fill="#1d5b63"/>
+          <text x="372" y="117" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">CAN 0x446: RPM + gear, 4 bytes</text>
+
+          <rect x="244" y="144" width="232" height="62" fill="#e3eceb" stroke="#1d5b63" stroke-width="1.5"/>
+          <text x="360" y="166" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Infotainment ECU</text>
+          <text x="360" y="183" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">NUCLEO-L4A6ZG</text>
+          <text x="360" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#1d5b63">CAN2 receive interrupt</text>
+
+          <line x1="476" y1="175" x2="524" y2="175" stroke="#1d5b63" stroke-width="1.5"/>
+          <polygon points="524,175 518,171 518,179" fill="#1d5b63"/>
+
+          <rect x="526" y="144" width="170" height="62" fill="#ece9e0" stroke="#191c1f" stroke-width="1.5"/>
+          <text x="611" y="166" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="700" fill="#191c1f">Volvo Cluster</text>
+          <text x="611" y="183" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">4&times; MCP4821 over SPI1</text>
+          <text x="611" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#555c64">RPM + speed needles</text>
+        </svg>
+        <p class="diagram-caption">One CAN message connects the powertrain and infotainment boards.</p>
+      </div>
+
+      <h2>Firmware &amp; Interfaces</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>Interface</th>
+              <th>Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Driver Inputs</td>
+              <td>ADC2 differential, ADC1</td>
+              <td>Averages 20 samples of the pedal voltage and reads a potentiometer as a three-position gear selector</td>
+            </tr>
+            <tr>
+              <td>Motor Control</td>
+              <td>TIM2, L293D</td>
+              <td>Sets the duty cycle of a <code>100 Hz</code> PWM signal from the pedal, and briefly cuts power on an upshift</td>
+            </tr>
+            <tr>
+              <td>CAN Message</td>
+              <td>Standard ID <code>0x446</code>, 4 bytes</td>
+              <td>Carries RPM and gear as two 16-bit values; a receive interrupt stores the latest pair</td>
+            </tr>
+            <tr>
+              <td>Dashboard Needles</td>
+              <td>SPI1, 4&times; MCP4821</td>
+              <td>Drives each dial with two 12-bit DACs; the RPM needle drops for <code>400 ms</code> on an upshift</td>
+            </tr>
+            <tr>
+              <td>Driver Display</td>
+              <td>LPUART1, <code>115200</code> baud</td>
+              <td>Draws a live pedal gauge, RPM, and gear in a serial terminal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Reverse Engineering &amp; Calibration</h2>
+      <p>
+        Neither the pedal nor the cluster had a datasheet available, so the team worked out both pinouts by hand. To calibrate the RPM dial, we stepped the DACs, read the needle position, and fitted a quadratic curve. A second curve, based on laser tachometer readings, estimates motor RPM from pedal position.
+      </p>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>RPM is estimated from the pedal because the motor has no speed sensor. Road speed is simulated from RPM and gear.</li>
+        <li>The boards share a short single-wire bus without CAN transceivers, which suits a bench demo but not a vehicle.</li>
+        <li>The CAN bus runs at about <code>27.8 kbit/s</code> instead of the intended <code>500 kbit/s</code>, because the bit timing was set for a faster clock than the firmware uses.</li>
+        <li>The archived infotainment project was missing its CAN setup. The published version was rebuilt from the wiring diagram and compiles, but has not been re-tested on hardware.</li>
+      </ul>
+    </article>
+
+    <nav class="article-nav" aria-label="Project navigation">
+      <a href="adas-mini.html">Previous: ADAS Mini</a>
+      <a href="me405-romi.html">Next: ME405 Mobile Robot</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-colophon">
+        <span>Eugenio Pasos &middot; <a href="../index.html">Portfolio</a> &middot; <a href="../resume.html">Resume</a></span>
+        <span>Source: <a href="https://github.com/ecpasos/CAN_driving_simulator" target="_blank" rel="noopener noreferrer">github.com/ecpasos/CAN_driving_simulator</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
