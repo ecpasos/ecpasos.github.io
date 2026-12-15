@@ -121,16 +121,6 @@
     });
   }
 
-  function initPrintButtons() {
-    var printButtons = document.querySelectorAll("[data-print-resume]");
-    printButtons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        window.print();
-      });
-    });
-  }
-
   initLayerInspector();
   initCopyButtons();
-  initPrintButtons();
 })();
