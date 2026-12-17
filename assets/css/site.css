@@ -204,7 +204,7 @@ h4 {
 }
 
 .hero-title {
-  font-size: clamp(2.35rem, 4.1vw, 3.35rem);
+  font-size: clamp(1.875rem, 3.3vw, 2.675rem);
   line-height: 1.07;
   font-weight: 700;
   margin: 0 0 1.25rem;

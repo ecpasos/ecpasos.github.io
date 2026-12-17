@@ -15,7 +15,7 @@ colors:
 typography:
   display:
     fontFamily: "\"Source Serif 4\", Georgia, serif"
-    fontSize: "clamp(2.35rem, 4.1vw, 3.35rem)"
+    fontSize: "clamp(1.875rem, 3.3vw, 2.675rem)"
     fontWeight: 700
     lineHeight: 1.07
     letterSpacing: "-0.02em"
@@ -122,7 +122,7 @@ An editorial engineering notebook built for robotics and embedded systems review
 **Label/Mono Font:** JetBrains Mono (monospace) — self-hosted `.woff2`
 
 ### Hierarchy
-- **Display** (`700`, `clamp(2.35rem, 4.1vw, 3.35rem)`, `1.07`): Hero `h1`.
+- **Display** (`700`, `clamp(1.875rem, 3.3vw, 2.675rem)`, `1.07`): Hero `h1`.
 - **Headline** (`700`, `clamp(1.75rem, 2.7vw, 2.25rem)`, `1.15`): Section openers and Read-mode `h1`.
 - **Title** (`700`, `clamp(1.375rem, 2.2vw, 1.75rem)`, `1.18`): Project entry titles and `h2` headings.
 - **Body** (`400`, `1rem`, `1.62`, `68ch` max measure): Technical prose and tables.
