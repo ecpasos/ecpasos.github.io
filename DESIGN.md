@@ -15,19 +15,19 @@ colors:
 typography:
   display:
     fontFamily: "\"Source Serif 4\", Georgia, serif"
-    fontSize: "clamp(1.875rem, 3.3vw, 2.675rem)"
+    fontSize: "clamp(1.4rem, 2.475vw, 2rem)"
     fontWeight: 700
     lineHeight: 1.07
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "\"Source Serif 4\", Georgia, serif"
-    fontSize: "clamp(1.75rem, 2.7vw, 2.25rem)"
+    fontSize: "clamp(1.3125rem, 2.025vw, 1.6875rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   title:
     fontFamily: "\"Source Serif 4\", Georgia, serif"
-    fontSize: "clamp(1.375rem, 2.2vw, 1.75rem)"
+    fontSize: "clamp(1.1rem, 1.76vw, 1.4rem)"
     fontWeight: 700
     lineHeight: 1.18
     letterSpacing: "-0.01em"
@@ -122,9 +122,9 @@ An editorial engineering notebook built for robotics and embedded systems review
 **Label/Mono Font:** JetBrains Mono (monospace) — self-hosted `.woff2`
 
 ### Hierarchy
-- **Display** (`700`, `clamp(1.875rem, 3.3vw, 2.675rem)`, `1.07`): Hero `h1`.
-- **Headline** (`700`, `clamp(1.75rem, 2.7vw, 2.25rem)`, `1.15`): Section openers and Read-mode `h1`.
-- **Title** (`700`, `clamp(1.375rem, 2.2vw, 1.75rem)`, `1.18`): Project entry titles and `h2` headings.
+- **Display** (`700`, `clamp(1.4rem, 2.475vw, 2rem)`, `1.07`): Hero `h1`.
+- **Headline** (`700`, `clamp(1.3125rem, 2.025vw, 1.6875rem)`, `1.15`): Section openers and Read-mode `h1`.
+- **Title** (`700`, `clamp(1.1rem, 1.76vw, 1.4rem)`, `1.18`): Project entry titles and `h2` headings.
 - **Body** (`400`, `1rem`, `1.62`, `68ch` max measure): Technical prose and tables.
 - **Label** (`500`, `0.8125rem`, `1.45`, `tabular-nums`): Bus rates, ROS 2 topics, filenames, dates, and schematic labels.
 
